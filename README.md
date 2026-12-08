@@ -4,7 +4,9 @@
 
 **14 个科研交稿工具 · 文件在本机处理 · 无广告 · MIT 开源**
 
-[打开工具箱](https://wu-make.github.io/folio-crate/)　[试拼一张图版 ↗](https://wu-make.github.io/folio-crate/tools/figure-plate/?example=1)　[下载离线版](https://github.com/wu-make/folio-crate/releases/latest)　[English](README.en.md)
+[打开工具箱](https://wu-make.github.io/folio-crate/)　[试拼一张图版 ↗](https://wu-make.github.io/folio-crate/tools/figure-plate/?example=1)　[下载离线版](https://github.com/wu-make/folio-crate/releases/latest)
+
+The figure plate maker, PDF merger and BibTeX formatter run in your browser, with no file uploads. [Read in English →](README.en.md)
 
 [![稿件匣实际首页，右侧是可以亲手拼出的岸线样带图版，下方是按材料分类的工具目录。](docs/home-zh.jpg)](https://wu-make.github.io/folio-crate/)
 
