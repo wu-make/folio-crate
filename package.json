@@ -1,0 +1,32 @@
+{
+  "name": "folio-crate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-local workbench for research figures, PDF supplements, references and data tables.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev": "npm run build && npm start",
+    "test": "node --test tests/core.test.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "diff": "9.0.0",
+    "fflate": "0.8.4",
+    "lossless-json": "4.3.4",
+    "papaparse": "5.7.1",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@fontsource/baskervville": "5.3.1",
+    "@fontsource/dm-sans": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "esbuild": "0.28.2",
+    "lucide-static": "1.89.0"
+  }
+}
