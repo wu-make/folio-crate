@@ -1,7 +1,14 @@
 // Keep labels, examples and defaults beside their controls. All examples are
 // self-contained; opening one never needs an external lookup.
 export const isFileTool = (slug) =>
-  ['figure-plate', 'image-converter', 'merge-pdf', 'split-pdf', 'images-to-pdf'].includes(slug);
+  [
+    'figure-dpi-checker',
+    'figure-plate',
+    'image-converter',
+    'merge-pdf',
+    'split-pdf',
+    'images-to-pdf',
+  ].includes(slug);
 export const isCalc = (slug) => ['figure-size', 'unit-converter'].includes(slug);
 export const isPdfInput = (slug) => ['merge-pdf', 'split-pdf'].includes(slug);
 export const singleFile = (slug) => ['image-converter', 'split-pdf'].includes(slug);
@@ -34,6 +41,15 @@ export function controls(slug, t) {
     slug === 'markdown-table' ? 'tab' : 'comma',
   );
   switch (slug) {
+    case 'figure-dpi-checker':
+      return [
+        num('width', t('每张成图的印刷宽度 (mm)', 'Final width per figure (mm)'), 85, {
+          min: 1,
+          max: 1000,
+          step: 'any',
+        }),
+        num('dpi', t('目标分辨率 (PPI)', 'Target resolution (PPI)'), 300, { min: 1, max: 2400 }),
+      ];
     case 'figure-plate':
       return [
         sel('columns', t('排版', 'Layout'), [
@@ -45,6 +61,10 @@ export function controls(slug, t) {
         sel('labels', t('面板字母', 'Panel letters'), [
           ['yes', 'A, B, C…'],
           ['no', t('关闭', 'Off')],
+        ]),
+        sel('format', t('导出格式', 'Output format'), [
+          ['png', 'PNG'],
+          ['tiff', 'TIFF (RGB · Deflate)'],
         ]),
       ];
     case 'image-converter':

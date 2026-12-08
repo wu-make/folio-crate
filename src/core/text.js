@@ -2,6 +2,8 @@ import Papa from 'papaparse';
 import { parse, stringify, isLosslessNumber } from 'lossless-json';
 import { diffLines } from 'diff';
 import { formatBibtex } from './bibtex.js';
+import { pixelWidth } from './print.js';
+export { pixelWidth } from './print.js';
 
 const html = (value) =>
   value.replace(
@@ -95,10 +97,6 @@ export function unitValue(value, quantity, from, to) {
   if (from === to) return value;
   const c = from === 'K' ? value - 273.15 : from === '°F' ? ((value - 32) * 5) / 9 : value;
   return to === 'K' ? c + 273.15 : to === '°F' ? (c * 9) / 5 + 32 : c;
-}
-
-export function pixelWidth(mm, dpi) {
-  return Math.ceil(Number(((mm / 25.4) * dpi).toPrecision(15)));
 }
 
 function number(value, t) {

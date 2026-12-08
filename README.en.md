@@ -1,18 +1,22 @@
 # FolioCrate
 
-A publisher asks for a 180 mm figure at 300 DPI. A collaborator wants the appendix at the front of the PDF. FolioCrate handles the small jobs between finishing a manuscript and handing over its files.
+Will a 700 px image fit an 85 mm journal column at 300 PPI? It needs **304 more pixels**. Drop a batch into FolioCrate to find which source to re-export, then assemble the final plate. The same workbench handles PDF supplements, references and data tables.
 
-**14 manuscript preparation tools · browser-local processing · ad-free · MIT licensed**
+**15 manuscript preparation tools · browser-local processing · ad-free · MIT licensed**
 
-[Open FolioCrate](https://wu-make.github.io/folio-crate/en/)　[Try a figure plate ↗](https://wu-make.github.io/folio-crate/en/tools/figure-plate/?example=1)　[Offline download](https://github.com/wu-make/folio-crate/releases/latest)　[中文](README.md)
+[Open FolioCrate](https://wu-make.github.io/folio-crate/en/)　[Try the image DPI checker ↗](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/?example=1)　[Offline download](https://github.com/wu-make/folio-crate/releases/latest)　[中文](README.md)
 
-[![The live FolioCrate directory with an example coastal transect plate and tools for preparing research figures.](docs/home-en.jpg)](https://wu-make.github.io/folio-crate/en/)
+[![The figure DPI checker shows two real results at an 85 mm print width. The source meets 300 PPI and the smaller preview needs 304 more pixels.](public/figure-check-en.jpg)](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/?example=1)
+
+The 1080 px source carries a density tag near 180 PPI yet delivers **322.7 PPI** at 85 mm. The 700 px preview delivers **209.2 PPI** at the same width. Check PNG, JPEG, WebP and the first image of a classic TIFF. Send a colleague the per-file CSV or share just the print settings so they can check their own files. [Actual CSV report](docs/example-dpi-report.csv) · [Empty workbench set to 85 mm / 300 PPI](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/#width=85&dpi=300)
 
 ## Three jobs you can try now
 
-1. **Assemble a two-panel figure.** The example pairs a relief map with an elevation profile along the same seven stations. At 180 mm and 300 DPI, the two-column layout produces a **2126 × 794 px** PNG with embedded print density and panel letters A and B. [Run the example](https://wu-make.github.io/folio-crate/en/tools/figure-plate/?example=1) · [Inspect the exported PNG](docs/example-plate.png)
+1. **Assemble a two-panel figure.** The example pairs a relief map with an elevation profile along the same seven stations. At 180 mm and 300 DPI, the two-column layout produces a **2126 × 794 px** PNG with embedded print density and panel letters A and B. You can also export a lossless RGB TIFF with the same pixels and density. The plate maker flags individual sources that it had to enlarge. [Run the example](https://wu-make.github.io/folio-crate/en/tools/figure-plate/?example=1) · [Exported PNG](docs/example-plate.png) · [Exported TIFF](docs/example-plate.tif)
 2. **Put the appendix first.** The sample PDF contains Manuscript, Methods and Appendix. Enter `3,1-2` to move Appendix to the front. Switch to individual pages for a ZIP of three PDFs numbered in output order. [Run the example](https://wu-make.github.io/folio-crate/en/tools/split-pdf/?example=1)
 3. **Keep a sample ID intact.** Convert the example CSV to JSON. The first replicate ID is still `"001"`. Quoted commas, quotes and embedded newlines stay inside their cells. [Run the example](https://wu-make.github.io/folio-crate/en/tools/csv-json/?example=1)
+
+[![The actual two-panel output. A shows the coastal terrain and B traces the elevation profile along the same transect.](docs/example-plate.png)](https://wu-make.github.io/folio-crate/en/tools/figure-plate/?example=1#format=tiff)
 
 The coastal transect is synthetic. Both input images and their plotting script are included. [Example source files](examples/)
 
@@ -20,7 +24,8 @@ The coastal transect is synthetic. Both input images and their plotting script a
 
 | Starting material | Tool | What you can save |
 | --- | --- | --- |
-| Several figure panels | [Figure plate maker](https://wu-make.github.io/folio-crate/en/tools/figure-plate/) | A single strip or two-column PNG with optional A–Z labels and embedded print density |
+| Artwork ready for submission | [Batch figure DPI checker](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/) | Effective PPI, missing pixels and maximum print width per file, with CSV export and shareable settings |
+| Several figure panels | [Figure plate maker](https://wu-make.github.io/folio-crate/en/tools/figure-plate/) | A single strip or two-column PNG or lossless TIFF with optional A–Z labels and embedded print density |
 | An oversized image | [Image compressor & converter](https://wu-make.github.io/folio-crate/en/tools/image-converter/) | A resized JPEG, PNG or WebP with a before-and-after file size comparison |
 | A journal column width | [Print size & DPI calculator](https://wu-make.github.io/folio-crate/en/tools/figure-size/) | Required pixels for a print width, or a printable width for existing pixels |
 | Manuscript and supplements | [Merge PDFs](https://wu-make.github.io/folio-crate/en/tools/merge-pdf/) | A single document in the chosen file order with the original page sizes |
@@ -35,7 +40,7 @@ The coastal transect is synthetic. Both input images and their plotting script a
 | A JSON payload | [JSON formatter & minifier](https://wu-make.github.io/folio-crate/en/tools/json-formatter/) | Indented or compact JSON, preserving long integers and exponent notation |
 | A lab measurement | [Lab unit converter](https://wu-make.github.io/folio-crate/en/tools/unit-converter/) | Length, mass, volume, time, pressure and temperature conversions |
 
-Each tool has its own English and Chinese URL, working example and usage notes. The directory is searchable by task or format.
+Each tool has its own English and Chinese URL, working example and usage notes. The directory is searchable by task or format. [View the directory](docs/home-en.jpg)
 
 ## Where the files go
 
@@ -43,7 +48,7 @@ Inputs and results live in the current tab's memory. Scripts, fonts and examples
 
 - An already-loaded tool continues to work offline. For the entire site, unpack the prebuilt ZIP, run `python -m http.server 8000 --bind 127.0.0.1` in the directory containing `index.html` and open `http://127.0.0.1:8000/`. [Latest release](https://github.com/wu-make/folio-crate/releases/latest)
 - The PDF tools copy ordinary pages. Unlock encrypted documents or export a plain-page copy of a form or signed PDF first. Document-level bookmarks and attachments do not travel with copied pages.
-- Still-image inputs support PNG, JPEG and WebP. The limit is 26 files totalling 64 MiB, with up to 24 megapixels per image. Print density sets output dimensions. Source pixels determine available detail.
+- The layout and conversion tools take still PNG, JPEG and WebP images, with up to 24 megapixels per canvas. The DPI checker reads file headers and also accepts the first image of a classic TIFF. File tools accept up to 26 files totalling 64 MiB. Print density sets output dimensions. Source pixels determine available detail.
 
 ## Run your own copy
 
@@ -66,5 +71,7 @@ Open `http://127.0.0.1:4173/`. Set the build environment variable `SITE_URL` to 
 ## Check a change
 
 `npm test` checks calculations, PDF page order, print density, references and tabular round trips. After `npx playwright install chromium`, run `npm run test:browser` to exercise every tool in both languages, read downloaded outputs and test loaded pages with networking disabled. [Tests](tests/) · [Build and deployment history](https://github.com/wu-make/folio-crate/actions/workflows/pages.yml)
+
+If you use FolioCrate in a paper or lab handbook, GitHub’s **Cite this repository** menu provides a software citation. [Citation metadata](CITATION.cff)
 
 If a format gives an unexpected result, a small shareable input, the expected output and your browser version make a good issue. Bookmark the tool you use most, or star the repository to find it for the next submission. [Report an issue](https://github.com/wu-make/folio-crate/issues) · [MIT license](LICENSE)

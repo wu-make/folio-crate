@@ -30,7 +30,12 @@ for (const [family, weight, name] of fonts) {
   );
 }
 const bundles = await build({
-  entryPoints: { home: 'src/home.js', media: 'src/media-page.js', text: 'src/text-page.js' },
+  entryPoints: {
+    home: 'src/home.js',
+    media: 'src/media-page.js',
+    text: 'src/text-page.js',
+    preflight: 'src/preflight-page.js',
+  },
   outdir: 'dist/assets',
   bundle: true,
   splitting: true,
@@ -38,7 +43,7 @@ const bundles = await build({
   minify: true,
   entryNames: '[name]-[hash]',
   chunkNames: 'shared-[hash]',
-  loader: { '.png': 'dataurl' },
+  loader: { '.png': 'dataurl', '.webp': 'dataurl' },
   target: ['es2022'],
   charset: 'utf8',
   metafile: true,
@@ -113,6 +118,7 @@ const packages = [
   'diff',
   'lossless-json',
   'papaparse',
+  'exifreader',
   'lucide-static',
   '@fontsource/dm-sans',
   '@fontsource/baskervville',
@@ -126,6 +132,14 @@ for (const pkg of packages) {
     files.find((x) => /^license/i.test(x));
   if (!license) throw Error('Missing license for ' + pkg);
   notices.push(pkg + '\n\n' + (await readFile(path.join(directory, license), 'utf8')));
+  if (pkg === 'exifreader') {
+    const { version } = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
+    notices.push(
+      'Source for the bundled ExifReader version: https://registry.npmjs.org/exifreader/-/exifreader-' +
+        version +
+        '.tgz',
+    );
+  }
 }
 await writeFile('dist/THIRD-PARTY.txt', notices.join('\n\n——————————————————————————\n\n'));
 console.log('Built ' + urls.length + ' static pages for ' + base);

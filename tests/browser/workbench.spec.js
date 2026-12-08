@@ -67,7 +67,7 @@ test('directory works without JS, has direct localized routes and a canonical UR
   const ctx = await browser.newContext({ javaScriptEnabled: false }),
     page = await ctx.newPage();
   await page.goto(new URL('en/', baseURL).href);
-  await expect(page.locator('[data-card]')).toHaveCount(14);
+  await expect(page.locator('[data-card]')).toHaveCount(tools.length);
   await page.locator('[data-card][href*="bibtex-formatter"]').click();
   await expect(page.locator('h1')).toHaveText('BibTeX formatter');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(

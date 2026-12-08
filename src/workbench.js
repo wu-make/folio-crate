@@ -1,4 +1,5 @@
 import { isCalc, isFileTool, isPdfInput, singleFile, textExample, revisionExample } from './options.js';
+import { enableFigureSettings } from './figure-settings.js';
 
 const $ = (selector) => document.querySelector(selector);
 const element = (name, text, cls) => {
@@ -19,7 +20,7 @@ const mime = {
 const size = (bytes) =>
   bytes >= 1024 * 1024 ? (bytes / 1048576).toFixed(1) + ' MiB' : (bytes / 1024).toFixed(1) + ' KiB';
 
-export function start({ process, exampleFiles, units }) {
+export function start({ process, exampleFiles, units, renderReport }) {
   const slug = document.body.dataset.tool;
   const locale = document.documentElement.lang === 'en' ? 'en' : 'zh';
   const t = (zh, en) => (locale === 'zh' ? zh : en);
@@ -38,7 +39,9 @@ export function start({ process, exampleFiles, units }) {
     status.textContent = message;
     status.classList.toggle('error', error);
   }
+  let revision = 0;
   function invalidate() {
+    revision++;
     if (outputUrl) URL.revokeObjectURL(outputUrl);
     outputUrl = '';
     outputText = null;
@@ -144,7 +147,8 @@ export function start({ process, exampleFiles, units }) {
     const next = singleFile(slug) ? picked : [...files, ...picked];
     if (next.length > 26 || next.reduce((sum, f) => sum + f.size, 0) > 64 * 1024 * 1024)
       throw Error(t('每次最多 26 个文件，合计 64 MiB。', 'Choose up to 26 files totalling at most 64 MiB.'));
-    for (const file of picked) {
+    // The preflight report describes each unreadable file alongside its valid peers.
+    for (const file of slug === 'figure-dpi-checker' ? [] : picked) {
       const bytes = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
       const sig = String.fromCharCode(...bytes);
       const ok = isPdfInput(slug)
@@ -163,7 +167,9 @@ export function start({ process, exampleFiles, units }) {
     const preview = $('#preview');
     if (out.text !== undefined) {
       outputText = out.text;
-      if (out.stats) {
+      if (renderReport) {
+        renderReport(preview, out, t);
+      } else if (out.stats) {
         const stats = element('div', undefined, 'metric-grid');
         for (const [label, value] of out.stats) {
           const box = element('div');
@@ -183,7 +189,7 @@ export function start({ process, exampleFiles, units }) {
           );
         preview.append(pre);
       } else preview.append(element('pre', out.text.slice(0, 24000)));
-      if (out.text.length > 24000)
+      if (!renderReport && out.text.length > 24000)
         preview.append(
           element(
             'p',
@@ -198,13 +204,24 @@ export function start({ process, exampleFiles, units }) {
       out.name = slug + '.' + ext;
     }
     outputUrl = URL.createObjectURL(out.blob);
-    if (out.image) {
+    if (out.canvas) {
+      out.canvas.setAttribute('role', 'img');
+      out.canvas.setAttribute('aria-label', t('导出的 TIFF 图版预览', 'Preview of the exported TIFF plate'));
+      preview.append(out.canvas);
+    } else if (out.image) {
       const img = element('img');
       img.src = outputUrl;
       img.alt = t('导出图像预览', 'Preview of the exported image');
       preview.append(img);
     } else if (out.text === undefined) preview.append(element('div', out.name, 'file-result'));
-    const bytes = out.originalBytes ? size(out.originalBytes) + ' → ' + size(out.blob.size) : size(out.blob.size);
+    if (out.notes?.length) {
+      const list = element('ul', undefined, 'plate-notes');
+      for (const note of out.notes) list.append(element('li', note));
+      preview.prepend(list);
+    }
+    const bytes = out.originalBytes
+      ? size(out.originalBytes) + ' → ' + size(out.blob.size)
+      : size(out.blob.size);
     $('#detail').textContent = [out.detail, bytes].filter(Boolean).join(' · ');
     $('#download').href = outputUrl;
     $('#download').download = out.name;
@@ -215,6 +232,7 @@ export function start({ process, exampleFiles, units }) {
   }
   async function run() {
     invalidate();
+    const requested = revision;
     for (const field of editor.querySelectorAll('input[type=number]')) {
       if (!field.disabled && !field.checkValidity())
         throw Error(t('请检查数值范围：', 'Check the value for ') + field.previousElementSibling.textContent);
@@ -222,7 +240,8 @@ export function start({ process, exampleFiles, units }) {
     say(t('正在处理…', 'Processing…'));
     // Yield once so the status is painted before a CPU-bound conversion.
     await new Promise((resolve) => setTimeout(resolve, 20));
-    render(await process(slug, fileMode ? files : source?.value || '', opts(), locale, t));
+    const result = await process(slug, fileMode ? files : source?.value || '', opts(), locale, t);
+    if (requested === revision) render(result);
   }
   function restoreControls() {
     for (const el of editor.querySelectorAll('select,input[name]')) {
@@ -335,6 +354,7 @@ export function start({ process, exampleFiles, units }) {
     }
   });
   if (slug === 'unit-converter') updateUnits(true);
+  enableFigureSettings(editor, t, say, invalidate);
   enableOptions();
   document.body.dataset.ready = 'true';
   if (new URLSearchParams(location.search).get('example') === '1') guarded(example);

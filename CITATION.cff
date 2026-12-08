@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use FolioCrate in your work, please cite the software."
+title: "FolioCrate"
+type: software
+authors:
+  - name: "wu-make"
+    website: "https://github.com/wu-make"
+version: 1.1.0
+license: MIT
+repository-code: "https://github.com/wu-make/folio-crate"
+url: "https://wu-make.github.io/folio-crate/"
+keywords:
+  - manuscript preparation
+  - figure resolution
+  - multi-panel figures
+  - local processing

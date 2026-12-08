@@ -12,21 +12,39 @@ function tool(slug, group, icon, tags, zh, en) {
 
 export const tools = [
   tool(
+    'figure-dpi-checker',
+    'figures',
+    'scan-line',
+    '论文投稿图片预检 分辨率 清晰度 像素 标签 科研配图 有效PPI 印刷宽度 批量 TIFF PNG JPEG WebP image DPI checker figure resolution checker effective PPI print size batch CSV',
+    [
+      '投稿图片 DPI 预检',
+      '按成品宽度批量检查图片，逐张看有效 PPI、还差多少像素，并下载 CSV 清单。',
+      '加入 PNG、JPEG、WebP 或经典 TIFF，填写每张图的最终排印宽度和目标 PPI。宽度不同的图可以分批检查。',
+      '按显示方向读取像素尺寸，TIFF 读取首页。嵌入密度单独列示。结果只核对当前图像的像素宽度，原始细节、字体和期刊的其他要求仍需另行检查。',
+    ],
+    [
+      'Figure DPI checker',
+      'Batch-check images at their final print width. See effective PPI, missing pixels and a downloadable CSV report.',
+      'Add PNG, JPEG, WebP or classic TIFF files. Enter the final width of each image and your target PPI. Check figures with different print widths in separate batches.',
+      'Dimensions follow display orientation. TIFF uses the first image. Embedded density is reported separately. The check covers current pixel width. Original detail, lettering and other journal requirements need their own review.',
+    ],
+  ),
+  tool(
     'figure-plate',
     'figures',
     'panels-top-left',
     '多图拼接 长图 组图 拼版 multi-panel figure maker stitch manuscript PNG DPI',
     [
       '多图拼版',
-      '把图像排成单列长图或双列图版，标上 A、B、C，按投稿宽度导出 PNG。',
+      '把图像排成单列或双列，标上 A、B、C，按投稿宽度导出 PNG 或无损 TIFF。',
       '按阅读顺序加入图像。设置栏数、成品宽度和分辨率，再生成图版。',
-      '每幅图保持纵横比。PNG 写入打印密度；放大低像素原图不会增加细节。',
+      'PNG 和 8 位 RGB TIFF 均写入打印密度。TIFF 使用 Deflate 无损压缩。生成时会提示哪些原图在排版后被放大。',
     ],
     [
       'Figure plate maker',
-      'Arrange images in one or two columns, add panel letters and export a PNG at a specified print width.',
+      'Arrange panels in one or two columns, add letters and export a PNG or lossless TIFF at a specified print width.',
       'Add images in reading order. Set columns, print width and resolution, then build the plate.',
-      'Panels keep their aspect ratio. The PNG carries print density. Enlarging a small source cannot recover detail.',
+      'Both PNG and 8-bit RGB TIFF carry print density. TIFF uses lossless Deflate compression. The result flags source panels that were enlarged.',
     ],
   ),
   tool(

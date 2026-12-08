@@ -1,6 +1,9 @@
 import { PDFDocument } from 'pdf-lib';
 import { pdfPages, pdfResult, samplePdf } from './core/pdf.js';
 import { withDensity } from './core/png.js';
+import { pixelWidth } from './core/print.js';
+import { encodeRgbTiff } from './core/tiff.js';
+import { exampleImage } from './sample-image.js';
 import mapImage from '../examples/transect-map.png';
 import profileImage from '../examples/transect-profile.png';
 
@@ -70,16 +73,27 @@ async function plate(files, opt, t) {
     throw Error(
       t('宽度须为 20–500 mm，分辨率为 72–1200 DPI。', 'Use a width of 20–500 mm and 72–1,200 DPI.'),
     );
-  const w = Math.ceil(Number(((mm / 25.4) * dpi).toPrecision(15)));
+  const w = pixelWidth(mm, dpi);
   const gap = Math.max(4, Math.round(w * 0.018));
   const labelHeight = opt.labels === 'yes' ? Math.max(12, Math.round(w * 0.03)) : 0;
   const columns = Math.min(Number(opt.columns), files.length);
   const cell = Math.floor((w - (columns + 1) * gap) / columns);
-  const heights = [];
-  for (const file of files)
-    heights.push(
-      await withImage(file, t, (im) => Math.max(1, Math.round((cell * im.naturalHeight) / im.naturalWidth))),
-    );
+  const heights = [],
+    notes = [];
+  for (const file of files) {
+    await withImage(file, t, (im) => {
+      heights.push(Math.max(1, Math.round((cell * im.naturalHeight) / im.naturalWidth)));
+      if (im.naturalWidth < cell)
+        notes.push(
+          file.name +
+            t(' 会被放大。原图宽 ', ' will be enlarged. Source width ') +
+            im.naturalWidth +
+            t(' px，此面板需要 ', ' px, panel needs ') +
+            cell +
+            ' px.',
+        );
+    });
+  }
   const rows = [];
   let h = gap;
   for (let i = 0; i < files.length; i += columns) {
@@ -98,12 +112,18 @@ async function plate(files, opt, t) {
     if (labelHeight) ctx.fillText(String.fromCharCode(65 + i), x, y);
     await withImage(file, t, (im) => ctx.drawImage(im, x, y + labelHeight, cell, heights[i]));
   }
+  const detail = w + ' × ' + h + ' px · ' + dpi + ' DPI';
+  if (opt.format === 'tiff') {
+    const blob = encodeRgbTiff(w, h, dpi, (y, rows) => ctx.getImageData(0, y, w, rows).data);
+    return { blob, name: 'figure-plate.tif', canvas: el, detail, notes };
+  }
   const png = await encode(el, 'image/png', 1, t);
   return {
     blob: withDensity(new Uint8Array(await png.arrayBuffer()), dpi),
     name: 'figure-plate.png',
     image: true,
-    detail: w + ' × ' + h + ' px · ' + dpi + ' DPI',
+    detail,
+    notes,
   };
 }
 
@@ -170,11 +190,6 @@ async function imagePdf(files, opt, t) {
       });
     });
   return pdfResult(await pdf.save(), 'images.pdf', files.length, t);
-}
-
-function exampleImage(data, name) {
-  const bytes = Uint8Array.from(atob(data.split(',')[1]), (c) => c.charCodeAt(0));
-  return new File([bytes], name, { type: 'image/png' });
 }
 
 export async function mediaExample(slug) {
