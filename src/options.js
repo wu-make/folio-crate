@@ -152,6 +152,8 @@ export function controls(slug, t) {
 const sampleTable = 'station,replicate,depth_m\nS1,001,2.4\nS2,002,1.8\nS3,003,0.9';
 export function textExample(slug, t, opt) {
   switch (slug) {
+    case 'sample-id-checker':
+      return '001\n002\n003\n004';
     case 'bibtex-formatter':
       return '@article{shore2026,\n title={A {Coastal} Transect}, author={Rivera, Jo and Lin, Mei},year={2026}\n}\n\n@misc{fieldnotes, title={Field Notes}, year={2026}}';
     case 'doi-extractor':

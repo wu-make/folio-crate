@@ -1,4 +1,5 @@
 import Papa from 'papaparse';
+import { compareSampleIds } from './sample-ids.js';
 import { parse, stringify, isLosslessNumber } from 'lossless-json';
 import { diffLines } from 'diff';
 import { formatBibtex } from './bibtex.js';
@@ -109,6 +110,7 @@ export function runText(slug, source, opt, locale = 'zh') {
   const t = lang(locale);
   if (source.length > 2_000_000)
     throw Error(t('单次最多处理 200 万字符。', 'The limit is 2 million characters.'));
+  if (slug === 'sample-id-checker') return compareSampleIds(source, opt.revision || '', t);
   const calc = ['figure-size', 'unit-converter'].includes(slug);
   if (!calc && !source.trim() && !(slug === 'text-diff' && opt.revision))
     throw Error(t('请先输入内容或载入示例。', 'Enter some text or load the example first.'));

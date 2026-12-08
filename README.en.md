@@ -2,13 +2,15 @@
 
 Will a 700 px image fit an 85 mm journal column at 300 PPI? It needs **304 more pixels**. Drop a batch into FolioCrate to find which source to re-export, then assemble the final plate. The same workbench handles PDF supplements, references and data tables.
 
-**15 manuscript preparation tools · browser-local processing · ad-free · MIT licensed**
+**16 manuscript preparation tools · browser-local processing · ad-free · MIT licensed**
 
 [Open FolioCrate](https://wu-make.github.io/folio-crate/en/)　[Try the image DPI checker ↗](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/?example=1)　[Offline download](https://github.com/wu-make/folio-crate/releases/latest)　[中文](README.md)
 
 [![The figure DPI checker shows two real results at an 85 mm print width. The source meets 300 PPI and the smaller preview needs 304 more pixels.](public/figure-check-en.jpg)](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/?example=1)
 
 The 1080 px source carries a density tag near 180 PPI yet delivers **322.7 PPI** at 85 mm. The 700 px preview delivers **209.2 PPI** at the same width. Check PNG, JPEG, WebP and the first image of a classic TIFF. Send a colleague the per-file CSV or share just the print settings so they can check their own files. [Actual CSV report](docs/example-dpi-report.csv) · [Empty workbench set to 85 mm / 300 PPI](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/#width=85&dpi=300)
+
+Two lists with four distinct IDs each can still disagree. Find the missing `003`, extra `005` and repeated `002` in the sample manifest. [Compare sample IDs](https://wu-make.github.io/folio-crate/en/tools/sample-id-checker/?example=1) · [Newsletter copy and demo images](docs/share.md)
 
 ## Three jobs you can try now
 
@@ -24,6 +26,7 @@ The coastal transect is synthetic. Both input images and their plotting script a
 
 | Starting material | Tool | What you can save |
 | --- | --- | --- |
+| Sample manifest and results | [Sample ID list checker](https://wu-make.github.io/folio-crate/en/tools/sample-id-checker/) | Missing, extra and repeated IDs with counts per list in CSV |
 | Artwork ready for submission | [Batch figure DPI checker](https://wu-make.github.io/folio-crate/en/tools/figure-dpi-checker/) | Effective PPI, missing pixels and maximum print width per file, with CSV export and shareable settings |
 | Several figure panels | [Figure plate maker](https://wu-make.github.io/folio-crate/en/tools/figure-plate/) | A single strip or two-column PNG or lossless TIFF with optional A–Z labels and embedded print density |
 | An oversized image | [Image compressor & converter](https://wu-make.github.io/folio-crate/en/tools/image-converter/) | A resized JPEG, PNG or WebP with a before-and-after file size comparison |

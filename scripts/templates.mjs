@@ -67,6 +67,39 @@ function home(ctx) {
       <div class="proof-foot"><span>180 mm</span><i></i><span>300 DPI</span></div></div></div>
       <span class="stage-caption">${t('试拼岸线样图 · 模拟数据', 'Try the coastal plate · synthetic data')}</span><span class="stage-arrow">${icon('arrow-up-right', 19)}</span>
     </a></section>
+    <section id="examples" class="wrap example-strip"><div class="example-head"><h2>${t('交稿前，先试三件事', 'Three checks before submission')}</h2><a class="text-link" href="${root}assets/sample-ids-${lang}.jpg" download>${icon('download', 16)} ${t('下载组会演示图', 'Download demo card')}</a></div><div class="example-links">
+    ${[
+      [
+        'sample-id-checker',
+        t('核对样本编号', 'Reconcile sample IDs'),
+        t('哪份结果少了？', 'Which sample is missing?'),
+        t('缺 003，多 005，002 出现两次。', '003 is missing, 005 is extra and 002 appears twice.'),
+      ],
+      [
+        'figure-dpi-checker',
+        t('检查投稿图片', 'Check figure DPI'),
+        t('能排进 85 mm 单栏吗？', 'Will it fit an 85 mm column?'),
+        t(
+          '同样按 300 PPI 排版，较小的图还差 304 px。',
+          'At 300 PPI the smaller image falls short by 304 px.',
+        ),
+      ],
+      [
+        'split-pdf',
+        t('重排 PDF 附件', 'Reorder a PDF'),
+        t('能让附录排在最前吗？', 'Can the appendix go first?'),
+        t(
+          '按 3,1-2 提取，打开下载件先看到 Appendix。',
+          'Extract 3,1-2 and the download opens on the appendix.',
+        ),
+      ],
+    ]
+      .map(
+        ([slug, label, question, answer]) =>
+          `<a href="${root + route(lang, slug)}?example=1"><small>${label}</small><h3>${question}</h3><p>${answer}</p><span>${t('运行示例', 'Run example')} ↗</span></a>`,
+      )
+      .join('')}
+    </div></section>
     <section id="directory" class="directory"><div class="wrap"><div class="dir-head"><div><h2>${t('工具目录', 'Tool directory')}</h2><p>${t('按手里的材料，找要做的事。', 'Find a tool for the material on your desk.')}</p></div>
     <label class="search">${icon('search', 19)}<input id="search" type="search" autocomplete="off" placeholder="${t('搜索工具、格式或用途', 'Search tools, formats or tasks')}" aria-label="${t('搜索工具', 'Search tools')}"><kbd>/</kbd></label></div>
     <div class="filters" aria-label="${t('按工具类别筛选', 'Filter tools by category')}"><button type="button" data-filter="all" aria-pressed="true">${t('全部工具', 'All tools')} <span>${tools.length}</span></button>
@@ -123,9 +156,9 @@ function workbench(item, ctx) {
       <strong>${t('选择文件，或拖到这里', 'Choose files or drop them here')}</strong><small>${isPdfInput(slug) ? 'PDF' : preflight ? 'PNG · JPEG · WebP · TIFF' : 'PNG · JPEG · WebP'}　/　≤ 64 MiB</small></div><ol id="file-list" class="file-list"></ol>`
         : calc
           ? ''
-          : `<div class="source-label"><label for="source">${slug === 'text-diff' ? t('旧稿', 'Earlier draft') : t('原文', 'Source text')}</label><label class="load-text">${icon('folder-open', 15)} ${t('打开文本', 'Open file')}<input id="text-file" class="file-overlay" type="file" accept=".txt,.csv,.tsv,.bib,.md,.json,.html,text/*,application/json" aria-label="${t('打开文本文件', 'Open text file')}"></label></div>
+          : `<div class="source-label"><label for="source">${slug === 'sample-id-checker' ? t('送样清单（每行一个编号）', 'Expected IDs (one per line)') : slug === 'text-diff' ? t('旧稿', 'Earlier draft') : t('原文', 'Source text')}</label><label class="load-text">${icon('folder-open', 15)} ${t('打开文本', 'Open file')}<input id="text-file" class="file-overlay" type="file" accept=".txt,.csv,.tsv,.bib,.md,.json,.html,text/*,application/json" aria-label="${t('打开文本文件', 'Open text file')}"></label></div>
       <textarea id="source" spellcheck="false" placeholder="${t('粘贴内容，或点击「载入示例」…', 'Paste your content, or load the example…')}"></textarea>
-      ${slug === 'text-diff' ? `<label class="field"><span>${t('修改稿', 'Revised draft')}</span><textarea id="revision" spellcheck="false"></textarea></label>` : ''}`
+      ${['sample-id-checker', 'text-diff'].includes(slug) ? `<label class="field"><span>${slug === 'sample-id-checker' ? t('结果清单（每行一个编号）', 'Observed IDs (one per line)') : t('修改稿', 'Revised draft')}</span><textarea id="revision" spellcheck="false"></textarea></label>` : ''}`
     }
     ${settings.length ? '<div class="controls">' + settings.map(control).join('') + '</div>' : ''}
     <div class="action-row"><button type="button" class="btn primary" id="run">${runLabel} ${icon('arrow-right', 17)}</button><button type="button" class="quiet" id="clear">${t('清空', 'Clear')}</button>${shareable ? `<button type="button" id="share-settings" class="text-link share-settings">${icon('link', 15)} ${t('分享规格', 'Share settings')}</button>` : ''}</div></fieldset>
@@ -168,8 +201,8 @@ export function renderPage(ctx) {
   const desc = item
     ? item[lang][1]
     : t(
-        '在浏览器本地批量预检投稿图片的有效 PPI、拼 TIFF 图版、合并 PDF 附件、整理 BibTeX 和转换数据表。15 个开源工具，无广告。',
-        'Check figure DPI in batches, assemble lossless TIFF plates, merge PDF supplements, format BibTeX and convert data tables. 15 private, ad-free tools for research submissions.',
+        '在浏览器本地批量预检投稿图片的有效 PPI、拼 TIFF 图版、合并 PDF 附件、整理 BibTeX 和转换数据表。16 个开源工具，无广告。',
+        'Check figure DPI in batches, assemble lossless TIFF plates, merge PDF supplements, format BibTeX and convert data tables. 16 private, ad-free tools for research submissions.',
       );
   const url = base + route(lang, slug),
     alt = base + route(lang === 'en' ? 'zh' : 'en', slug);
@@ -204,7 +237,7 @@ export function renderPage(ctx) {
 <meta name="referrer" content="no-referrer"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#f8f7f1">
 <link rel="sitemap" type="application/xml" href="${root}sitemap.xml">
 <link rel="canonical" href="${esc(url)}"><link rel="alternate" hreflang="zh-CN" href="${esc(lang === 'zh' ? url : alt)}"><link rel="alternate" hreflang="en" href="${esc(lang === 'en' ? url : alt)}"><link rel="alternate" hreflang="x-default" href="${esc(base + route('zh', slug))}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(base)}assets/${slug === 'figure-dpi-checker' ? 'figure-check-' + lang + '.jpg' : 'social.jpg'}"><meta property="og:image:alt" content="${slug === 'figure-dpi-checker' ? t('两张投稿图片按 85 mm 排印的检查结果', 'Two example images checked at an 85 mm print width') : t('稿件匣科研交稿工具箱首页', 'FolioCrate manuscript preparation workbench')}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(base)}assets/${slug === 'sample-id-checker' ? 'sample-ids-' + lang + '.jpg' : slug === 'figure-dpi-checker' ? 'figure-check-' + lang + '.jpg' : 'social.jpg'}"><meta property="og:image:alt" content="${slug === 'sample-id-checker' ? t('样本清单核对演示', 'Sample ID comparison example') : slug === 'figure-dpi-checker' ? t('两张投稿图片按 85 mm 排印的检查结果', 'Two example images checked at an 85 mm print width') : t('稿件匣科研交稿工具箱首页', 'FolioCrate manuscript preparation workbench')}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${root}assets/favicon.png"><link rel="stylesheet" href="${root}assets/site.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${script ? `<script type="module" src="${root + script}"></script>` : ''}</head>
 <body data-tool="${slug || ''}">${header(ctx)}${item ? workbench(item, ctx) : slug === 'privacy' ? privacy(ctx) : home(ctx)}${footer(ctx)}</body></html>`;
 }

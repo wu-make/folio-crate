@@ -210,6 +210,24 @@ export const tools = [
     ],
   ),
   tool(
+    'sample-id-checker',
+    'data',
+    'list-checks',
+    '样本编号核对 实验清单 缺失 重复 sample ID list comparison missing extra duplicate identifiers',
+    [
+      '样本编号核对',
+      '核对送样清单与结果清单，查出缺少、额外和重复的样本编号。',
+      '从表格中复制两列编号，各贴入一栏，每行一个，跳过列名。下载 CSV 可查看每个编号在两边的出现次数。',
+      '忽略空行与编号两端的空白。区分大小写，保留前导零。重复指同一编号在任一清单出现两次或更多。用表格软件打开 CSV 时，将编号列导入为文本。CSV 会在可能触发公式的编号前加单引号。',
+    ],
+    [
+      'Sample ID list checker',
+      'Compare expected and observed sample IDs. Find missing, extra and repeated identifiers before sharing a dataset.',
+      'Paste one column from each sheet, one ID per line, without the header. Download the CSV for counts in both lists.',
+      'Blank lines and surrounding whitespace are ignored. Matching is case-sensitive and preserves leading zeros. An ID is repeated if either list contains it more than once. Import the ID column as text in spreadsheet software. Formula-like IDs are prefixed with an apostrophe in the CSV.',
+    ],
+  ),
+  tool(
     'csv-json',
     'data',
     'braces',

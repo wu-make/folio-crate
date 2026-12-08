@@ -2,7 +2,7 @@
 
 一张 700 px 宽的图，能排进 85 mm 的单栏吗？如果目标是 300 PPI，还差 **304 px**。把几张图拖进稿件匣，先找出需要回原软件重新导出的那一张，再拼成图版。整理 PDF 附件、引文和数据表也在同一个工作台。
 
-**15 个科研交稿工具 · 文件在本机处理 · 无广告 · MIT 开源**
+**16 个科研交稿工具 · 文件在本机处理 · 无广告 · MIT 开源**
 
 [打开工具箱](https://wu-make.github.io/folio-crate/)　[试检两张投稿图片 ↗](https://wu-make.github.io/folio-crate/tools/figure-dpi-checker/?example=1)　[下载离线版](https://github.com/wu-make/folio-crate/releases/latest)
 
@@ -11,6 +11,8 @@ Check effective PPI with the batch image DPI checker, then use the figure plate 
 [![投稿图片 DPI 预检的真实结果。按 85 mm、300 PPI 检查两张图，一张达到要求，较小的一张还差 304 像素。](public/figure-check-zh.jpg)](https://wu-make.github.io/folio-crate/tools/figure-dpi-checker/?example=1)
 
 示例原图宽 1080 px，文件标注约 180 PPI，按 85 mm 排印时有效分辨率约 **322.7 PPI**。另一张 700 px 的预览图按同样宽度只有 **209.2 PPI**。预检支持 PNG、JPEG、WebP 和经典 TIFF 首页，可把逐图报告交给合作者，也可以只发送规格，让对方用自己的图重跑。[实际导出的 CSV](docs/example-dpi-report.csv) · [带 85 mm / 300 PPI 规格的空工作台](https://wu-make.github.io/folio-crate/tools/figure-dpi-checker/#width=85&dpi=300)
+
+两张表各有 4 个不同样本，编号也可能对不上。试着找出缺少的 `003`、额外的 `005` 和重复的 `002`。[运行编号核对](https://wu-make.github.io/folio-crate/tools/sample-id-checker/?example=1) · [组会演示图与转发文案](docs/share.md)
 
 ## 先试一次交稿
 
@@ -26,6 +28,7 @@ Check effective PPI with the batch image DPI checker, then use the figure plate 
 
 | 手里的材料 | 打开工具 | 能拿走什么 |
 | --- | --- | --- |
+| 送样清单与结果表 | [样本编号核对](https://wu-make.github.io/folio-crate/tools/sample-id-checker/) | 缺少、额外和重复的编号，附逐项次数 CSV |
 | 待投稿的图片 | [批量图片 DPI 预检](https://wu-make.github.io/folio-crate/tools/figure-dpi-checker/) | 按最终宽度看有效 PPI、缺少的像素和最大可印宽度，导出 CSV 或分享规格 |
 | 多张结果图 | [多图拼版](https://wu-make.github.io/folio-crate/tools/figure-plate/) | 单列长图或双列图版，可标 A–Z，导出带打印密度的 PNG 或无损 TIFF |
 | 一张过大的图 | [图片压缩与转格式](https://wu-make.github.io/folio-crate/tools/image-converter/) | 按长边缩小，转 JPEG、PNG 或 WebP，可对比前后体积 |
@@ -72,7 +75,7 @@ npm start
 
 ## 验证与贡献
 
-`npm test` 检查数值、页序、打印密度、引文处理和表格往返。`npx playwright install chromium` 后运行 `npm run test:browser`，会通过浏览器操作 15 个工具的中英文页面，读回实际下载文件，并断网测试当前页面。[测试代码](tests/) · [构建与发布记录](https://github.com/wu-make/folio-crate/actions/workflows/pages.yml)
+`npm test` 检查数值、页序、打印密度、引文处理和表格往返。`npx playwright install chromium` 后运行 `npm run test:browser`，会通过浏览器操作全部工具的中英文页面，读回实际下载文件，并断网测试当前页面。[测试代码](tests/) · [构建与发布记录](https://github.com/wu-make/folio-crate/actions/workflows/pages.yml)
 
 如果在论文或实验室手册中使用稿件匣，GitHub 的 **Cite this repository** 可复制软件引用。[引用信息](CITATION.cff)
 

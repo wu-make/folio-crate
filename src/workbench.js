@@ -177,6 +177,37 @@ export function start({ process, exampleFiles, units, renderReport }) {
           stats.append(box);
         }
         preview.append(stats);
+        if (out.issues) {
+          if (out.issues.length) {
+            const table = element('table', undefined, 'id-check-table');
+            const labels = table.createTHead().insertRow();
+            for (const title of [
+              t('待核编号', 'Flagged ID'),
+              t('预期次数', 'Expected count'),
+              t('实际次数', 'Observed count'),
+            ])
+              labels.append(element('th', title));
+            const body = table.createTBody();
+            for (const { id, left, right } of out.issues) {
+              const row = body.insertRow();
+              for (const value of [id, left, right]) row.insertCell().textContent = value;
+            }
+            preview.append(table);
+            if (out.issueCount > out.issues.length)
+              preview.append(
+                element(
+                  'p',
+                  t(
+                    '显示前 50 个待核编号，完整结果见 CSV。',
+                    'Showing the first 50 flagged IDs. The CSV includes every ID.',
+                  ),
+                ),
+              );
+          } else
+            preview.append(
+              element('p', t('所有编号一一对应。', 'Every ID appears exactly once in both lists.')),
+            );
+        }
       } else if (out.diff) {
         const pre = element('pre');
         for (const line of out.text.slice(0, 24000).split('\n'))
@@ -189,7 +220,7 @@ export function start({ process, exampleFiles, units, renderReport }) {
           );
         preview.append(pre);
       } else preview.append(element('pre', out.text.slice(0, 24000)));
-      if (!renderReport && out.text.length > 24000)
+      if (!renderReport && !out.stats && out.text.length > 24000)
         preview.append(
           element(
             'p',
@@ -261,7 +292,8 @@ export function start({ process, exampleFiles, units, renderReport }) {
     } else if (isCalc(slug)) restoreControls();
     else {
       source.value = textExample(slug, t, opts());
-      if ($('#revision')) $('#revision').value = revisionExample(t);
+      if ($('#revision'))
+        $('#revision').value = slug === 'sample-id-checker' ? '001\n002\n002\n004\n005' : revisionExample(t);
     }
     await run();
   }

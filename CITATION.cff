@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "wu-make"
     website: "https://github.com/wu-make"
-version: 1.1.0
+version: 1.2.0
 license: MIT
 repository-code: "https://github.com/wu-make/folio-crate"
 url: "https://wu-make.github.io/folio-crate/"
